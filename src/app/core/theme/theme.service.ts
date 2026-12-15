@@ -3,7 +3,7 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'theme';
+const STORAGE_KEY = 'app.theme';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -28,6 +28,11 @@ export class ThemeService {
 	readonly theme = computed<Theme>(
 		() => this.userTheme() ?? (this.isSystemDark() ? 'dark' : 'light'),
 	);
+
+	/**
+	 * Atajo para saber si el tema activo es oscuro.
+	 */
+	readonly isDark = computed<boolean>(() => this.theme() === 'dark');
 
 	constructor() {
 		// Sigue los cambios del sistema sin recargar la app.
